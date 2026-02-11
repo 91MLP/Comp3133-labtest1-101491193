@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Chat</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/public/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div>
+        <h4 class="mb-0">Chat App</h4>
+        <div class="text-muted small">User: <span id="me"></span> | Room: <span id="currentRoom">None</span></div>
+      </div>
+      <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Logout</button>
+    </div>
+
+    <div class="row g-3">
+      <!-- Room chat -->
+      <div class="col-md-7">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex gap-2 mb-2">
+              <select id="roomSelect" class="form-select">
+                <option value="devops">devops</option>
+                <option value="cloud computing">cloud computing</option>
+                <option value="covid19">covid19</option>
+                <option value="sports">sports</option>
+                <option value="nodeJS">nodeJS</option>
+              </select>
+              <button id="joinBtn" class="btn btn-primary">Join</button>
+              <button id="leaveBtn" class="btn btn-secondary">Leave</button>
+            </div>
+
+            <div id="roomMessages" class="chat-box border rounded p-2 bg-white mb-2"></div>
+
+            <form id="roomMsgForm" class="d-flex gap-2">
+              <input id="roomMsgInput" class="form-control" placeholder="Message in room..." autocomplete="off" />
+              <button class="btn btn-success" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Private chat -->
+      <div class="col-md-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h6 class="mb-2">Private Chat (1-to-1)</h6>
+
+            <div class="mb-2">
+              <label class="form-label small">To user</label>
+              <select id="toUser" class="form-select"></select>
+              <div id="typingHint" class="text-muted small mt-1"></div>
+            </div>
+
+            <div id="privateMessages" class="chat-box border rounded p-2 bg-white mb-2"></div>
+
+            <form id="privateMsgForm" class="d-flex gap-2">
+              <input id="privateMsgInput" class="form-control" placeholder="Private message..." autocomplete="off" />
+              <button class="btn btn-success" type="submit">Send</button>
+            </form>
+
+            <div class="mt-2 small text-muted">
+              Online users: <span id="onlineUsers"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/public/js/chat.js"></script>
+</body>
+</html>

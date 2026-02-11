@@ -1,0 +1,5 @@
+.chat-box {
+  height: 360px;
+  overflow-y: auto;
+  font-size: 0.95rem;
+}
